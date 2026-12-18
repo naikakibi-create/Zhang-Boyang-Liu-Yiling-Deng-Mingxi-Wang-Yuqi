@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寻找同安失落的刀锋 · EM2 ED1 Group 2</title>
+<style>
+body{margin:0;background:#101112;color:#faf8f4;display:grid;place-items:center;min-height:100svh;font:16px system-ui}main{width:min(100%,1060px)}header,footer{padding:20px 5%}small{letter-spacing:.18em;color:#d4b791}h1{font:500 clamp(21px,4vw,38px) serif;margin:12px 0 0}video{display:block;width:100%;max-height:75svh;aspect-ratio:16/9;background:black}footer{font-size:14px;color:#ccc}a{color:inherit}
+</style>
+<main><header><small>EM2 / ED1 &nbsp; GROUP 2</small><h1>寻找同安失落的刀锋</h1></header>
+<video controls playsinline preload="metadata" aria-label="EM2 ED1 Group 2"></video>
+<footer>03:49 &nbsp; · &nbsp; 点击播放 / Tap to play</footer></main>
+<script>
+const v=document.querySelector('video'),url='film.m3u8',msg=document.querySelector('footer');
+function fail(){msg.textContent='请刷新页面或使用 Safari / Chrome 打开。 Please reload or open in Safari or Chrome.'}
+v.onerror=fail;
+if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=url;
+else{
+function load(src,retry){const s=document.createElement('script');s.src=src;s.onerror=retry;s.onload=()=>{
+if(!Hls.isSupported())return fail();
+const h=new Hls();h.loadSource(url);h.attachMedia(v);h.on(Hls.Events.ERROR,(_,e)=>{if(e.fatal)fail()})
+};document.head.append(s)}
+load('https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js',()=>load('https://unpkg.com/hls.js@1/dist/hls.min.js',fail))}
+</script></html>
