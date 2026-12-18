@@ -1,21 +1,35 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>寻找同安失落的刀锋 · EM2 ED1 Group 2</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In Search of Tong’an’s Lost Blades · EM2 ED1 Group 2</title>
 <style>
-body{margin:0;background:#101112;color:#faf8f4;display:grid;place-items:center;min-height:100svh;font:16px system-ui}main{width:min(100%,1060px)}header,footer{padding:20px 5%}small{letter-spacing:.18em;color:#d4b791}h1{font:500 clamp(21px,4vw,38px) serif;margin:12px 0 0}video{display:block;width:100%;max-height:75svh;aspect-ratio:16/9;background:black}footer{font-size:14px;color:#ccc}a{color:inherit}
+body{margin:0;background:#101112;color:#faf8f4;display:grid;place-items:center;min-height:100svh;font:16px system-ui}main{width:min(100%,1060px)}header,button{background:transparent;border:1px solid #777;border-radius:6px;color:#ddd;padding:7px 12px;cursor:pointer}button[aria-pressed=true]{color:#161616;background:#d4b791;border-color:#d4b791}footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}span{margin-right:auto}footer{padding:20px 5%}small{letter-spacing:.18em;color:#d4b791}h1{font:500 clamp(21px,4vw,38px) serif;margin:12px 0 0}video{display:block;width:100%;max-height:75svh;aspect-ratio:16/9;background:black}button{background:transparent;border:1px solid #777;border-radius:6px;color:#ddd;padding:7px 12px;cursor:pointer}button[aria-pressed=true]{color:#161616;background:#d4b791;border-color:#d4b791}footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}span{margin-right:auto}footer{font-size:14px;color:#ccc}a{color:inherit}
 </style>
-<main><header><small>EM2 / ED1 &nbsp; GROUP 2</small><h1>寻找同安失落的刀锋</h1></header>
+<main><header><small>EM2 / ED1 &nbsp; GROUP 2</small><h1>In Search of Tong’an’s Lost Blades</h1></header>
 <video controls playsinline preload="metadata" aria-label="EM2 ED1 Group 2"></video>
-<footer>03:49 &nbsp; · &nbsp; 点击播放 / Tap to play</footer></main>
+
+<footer><span>03:49 &nbsp; · &nbsp; Tap to play</span>
+<button onclick="switchTo(true)" aria-pressed="true">1440p · 60 fps</button>
+<button onclick="switchTo(false)" aria-pressed="false">720p</button></footer></main>
 <script>
-const v=document.querySelector('video'),url='film.m3u8',msg=document.querySelector('footer');
-function fail(){msg.textContent='请刷新页面或使用 Safari / Chrome 打开。 Please reload or open in Safari or Chrome.'}
+const v=document.querySelector('video'), msg=document.querySelector('span'), buttons=document.querySelectorAll('button');
+let h=null,hd=true,generation=0;
+function fail(){msg.textContent=hd?'Try 720p for a slower connection.':'Please reload or try Safari or Chrome.'}
+function start(high,pos=0,resume=false){
+const id=++generation;
+hd=high;
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(!hd))));
+msg.textContent='03:49  ·  Tap to play';
+if(h){h.destroy();h=null}
 v.onerror=fail;
-if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=url;
-else{
-function load(src,retry){const s=document.createElement('script');s.src=src;s.onerror=retry;s.onload=()=>{
-if(!Hls.isSupported())return fail();
-const h=new Hls();h.loadSource(url);h.attachMedia(v);h.on(Hls.Events.ERROR,(_,e)=>{if(e.fatal)fail()})
-};document.head.append(s)}
-load('https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js',()=>load('https://unpkg.com/hls.js@1/dist/hls.min.js',fail))}
+v.onloadedmetadata=()=>{if(pos)v.currentTime=pos;if(resume)v.play().catch(()=>{})};
+const url=hd?'blade.m3u8':'film.m3u8';
+if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;return}
+if(!window.Hls||!Hls.isSupported()){fail();return}
+h=new Hls({maxBufferLength:20});h.loadSource(url);h.attachMedia(v);
+h.on(Hls.Events.ERROR,(_,e)=>{if(e.fatal&&id===generation)fail()});
+}
+function switchTo(high){if(hd!==high)start(high,v.currentTime,!v.paused)}
+function load(src,retry){const s=document.createElement('script');s.src=src;s.onerror=retry;s.onload=()=>start(hd);document.head.append(s)}
+if(v.canPlayType('application/vnd.apple.mpegurl'))start(true);
+else load('https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js',()=>load('https://unpkg.com/hls.js@1/dist/hls.min.js',fail));
 </script></html>
